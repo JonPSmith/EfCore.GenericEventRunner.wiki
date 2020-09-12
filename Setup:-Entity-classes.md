@@ -19,7 +19,7 @@ public class Order : EntityEventsBase
         private set
         {
             if (value != _taxRatePercent)
-                AddEvent(new TaxRateChangedEvent(value, RefreshGrandTotalPrice));
+                AddEvent(new TaxRateChangedEvent(value));
             _taxRatePercent = value;
         }
     }
