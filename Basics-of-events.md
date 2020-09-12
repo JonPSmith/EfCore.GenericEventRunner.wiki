@@ -1,6 +1,4 @@
-# The basics of events
-
-Events are massages that are held in an instance of an entity class (i.e. a class that EF Core maps to a database) and convey that a certain event has happened and needs processing by a *event handler*. Events often sends over data in the event which is given to the appropriate event handler. A event must inherit the `IEntityEvent` interface (which is empty, and use a placeholder). 
+Events are messages that are held in an instance of an entity class (i.e. a class that EF Core maps to a database) and convey that a certain event has happened and needs processing by a *event handler*. Events often sends over data in the event which is given to the appropriate event handler. A event must inherit the `IEntityEvent` interface (which is empty, and use a placeholder). 
 
 ```c#
 public class TaxRateChangedEvent : IEntityEvent
