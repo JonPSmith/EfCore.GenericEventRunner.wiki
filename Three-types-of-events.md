@@ -1,0 +1,20 @@
+# Explaining the three different types of events
+
+There are three types of events that EFCore.GenericEventRunner supports. They are:
+
+### 1. Before events (known as domain events).        
+
+Before events are run before SaveChanges/SaveChangesAsync is  called. This type of event is great for triggering some business logic (held in your event hander) to deal with a side effect of the entity class/property being changed. 
+
+See [this example](https://www.thereformedprogrammer.net/a-robust-event-driven-architecture-for-using-with-entity-framework-core/#first-benefit-separation-of-concerns) which shows how a seemly simple changes to a location had big side effect (changing the sales tax code of a job). This is a great example of using Before events to handle the recalc of the sales tax separately from the mundane change of the location's State/County. 
+
+### 2. During events (known as integration events)  
+
+These are run within a transaction after  SaveChanges/SaveChangesAsync has been called, but before the transaction's `Commit` has been called. This type of event is normally used for talking to a separate part of your application, or say an external service. You use this when you want to ensure the update of the local database not goes ahead if the other external part/service was successful. Think of this glueing the two parts: the local database update and the external action together - both only work if both are successful.
+
+See [this example](https://www.thereformedprogrammer.net/building-a-robust-cqrs-database-with-ef-core-and-cosmos-db/#updating-the-databases-in-a-secure-manner) of this type of event to make sure two databases are in step with each other, i.e. only if second database is successfully updated will the first database's updates are committed.  (EFCore.GenericEventRunner didn't support During events when I built the application in the article, but EFCore.GenericEventRunner does that now). 
+
+### 3. After events     
+
+These are run after the SaveChanges/SaveChangesAsyncmethod has finished successfully. This type of event is useful to say send an email once you are sure that the Order has been checked and written to the database.
+
