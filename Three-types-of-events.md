@@ -12,7 +12,9 @@ See [this example](https://www.thereformedprogrammer.net/a-robust-event-driven-a
 
 These are run within a transaction after  SaveChanges/SaveChangesAsync has been called, but before the transaction's `Commit` has been called. This type of event is normally used for talking to a separate part of your application, or say an external service. You use this when you want to ensure the update of the local database not goes ahead if the other external part/service was successful. Think of this glueing the two parts: the local database update and the external action together - both only work if both are successful.
 
-See [this example](https://www.thereformedprogrammer.net/building-a-robust-cqrs-database-with-ef-core-and-cosmos-db/#updating-the-databases-in-a-secure-manner) of this type of event to make sure two databases are in step with each other, i.e. only if second database is successfully updated will the first database's updates are committed.  (EFCore.GenericEventRunner didn't support During events when I built the application in the article, but EFCore.GenericEventRunner does that now). 
+See [this example](https://www.thereformedprogrammer.net/building-a-robust-cqrs-database-with-ef-core-and-cosmos-db/#updating-the-databases-in-a-secure-manner) of this type of event to make sure two databases are in step with each other, i.e. only if second database is successfully updated will the first database's updates are committed. 
+
+*NOTE: EFCore.GenericEventRunner didn't support During events when I wrote that article, but EFCore.GenericEventRunner does now.* 
 
 ### 3. After events     
 
