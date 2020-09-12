@@ -18,5 +18,5 @@ See [this example](https://www.thereformedprogrammer.net/building-a-robust-cqrs-
 
 ### 3. After events     
 
-These are run after the SaveChanges/SaveChangesAsyncmethod has finished successfully. This type of event is useful to say send an email once you are sure that the Order has been checked and written to the database.
+These are run after the SaveChanges/SaveChangesAsyncmethod has finished successfully. This type of event is useful to say send an email once you are sure that the Order has been checked and written to the database. Also good for clearing a cache of the entity when it has been successfully updated.
 
