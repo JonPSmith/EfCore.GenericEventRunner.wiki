@@ -15,7 +15,7 @@ public class OrderReadyToDispatchAfterHandler : IAfterSaveEventHandler<OrderRead
 }
 ```
 
-To trigger this event handler an entity needs make the call like this (see [Basics of Events](https://github.com/JonPSmith/EfCore.GenericEventRunner/wiki/Basics-of-events) for more on how to add an event.
+To trigger this event handler an entity needs make the call like this (see [Basics of Events](https://github.com/JonPSmith/EfCore.GenericEventRunner/wiki/Basics-of-events) for more on how to add an event).
 ```c#
 AddEvent(new OrderReadyToDispatchEvent(DispatchDate), EventToSend.AfterSave);
 ```
@@ -36,7 +36,7 @@ There are three types of events: Before, During and After, and each type has a s
 
 Before event handlers are run before SaveChanges/SaveChangesAsync is called. They can create, update or delete entities and they will be saved when SaveChanges/SaveChangesAsync is called
 
-Before event handlers can return a *status* (see [StatusGeneric library](https://github.com/JonPSmith/GenericServices.StatusGeneric/blob/master/README.md) about how this status works). This provides a way for event runners to return a error and stop the database update (a returned status of `null` is a shortcut to saying the method is successful. 
+Before event handlers can return a *status* (see [StatusGeneric library](https://github.com/JonPSmith/GenericServices.StatusGeneric/blob/master/README.md) about how this status works). This provides a way for event runners to return a error and stop the database update (a returned status of `null` is a shortcut to saying the method is successful. See [???] on how to access the errors after the call to SaveChanges/SaveChangesAsync. 
 
 #### sync
 ```c#
