@@ -22,12 +22,11 @@ AddEvent(new OrderReadyToDispatchEvent(DispatchDate), EventToSend.AfterSave);
 
 ## Notes on event handlers
 
-- You must NOT call SaveChanges/SaveChangesAsync inside a event handler. You would get a recursive call to SaveChanges/SaveChangesAsync and it will fail, most likely by a stack overflow.
 - You can have multiple event handlers for an event - all of them will be run.
 - If an event handler can't be found for the event, then it throws an exception. 
 - Async event handlers will only be run when `SaveChangesAsync` is called (If you use `SaveChanges` and the only matching event handlers are async, then it throws an exception but let you know there was an async but it couldn't run it).
 - If you want both a sync and async version of a event handler, then their class name MUST have the same name, but the async version's class name must end with `Async`, e.g. `MyEventHandler` and `MyEventHandlerAsync`. If you don't do that then BOTH the sync and async handlers will be called.
-
+- It should be obvious, but you must not call SaveChanges/SaveChangesAsync inside a event handler - it would cause a circular call.
 
 ## The six interfaces for event handlers
 
