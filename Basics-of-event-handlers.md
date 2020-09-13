@@ -20,17 +20,22 @@ To trigger this event handler an entity needs make the call like this (see [Basi
 AddEvent(new OrderReadyToDispatchEvent(DispatchDate), EventToSend.AfterSave);
 ```
 
+## Notes on event handlers
+
+- You must NOT call SaveChanges/SaveChangesAsync inside a event handler. You would get a recursive call to SaveChanges/SaveChangesAsync and it will fail, most likely by a stack overflow.
+- You can have multiple event handlers for an event - all of them will be run.
+- If an event handler can't be found for the event, then it throws an exception. 
+- Async event handlers will only be run when `SaveChangesAsync` is called (If you use `SaveChanges` and the only matching event handlers are async, then it throws an exception but let you know there was an async but it couldn't run it).
+- If you want both a sync and async version of a event handler, then their class name MUST have the same name, but the async version's class name must end with `Async`, e.g. `MyEventHandler` and `MyEventHandlerAsync`. If you don't do that then BOTH the sync and async handlers will be called.
+
+
 ## The six interfaces for event handlers
 
 There are three types of events: Before, During and After, and each type has a sync and async version.
 
-*NOTES on Async:* 
-- Async event handlers will only be run when `SaveChangesAsync` is called.
-- If you want both a sync and async version of a event handler, then their class name MUST have the same name, but with the async version's class name must end with `Async`, e.g. `MyEventHandler` and `MyEventHandlerAsync`. If you don't do that then BOTH the sync and async handlers will be called.
-
 ### 1. Before event handlers
 
-Before event handlers are run before SaveChanges/SaveChangesAsync is called.
+Before event handlers are run before SaveChanges/SaveChangesAsync is called. They can create, update or delete entities and they will be saved when SaveChanges/SaveChangesAsync is called
 
 Before event handlers can return a *status* (see [StatusGeneric library](https://github.com/JonPSmith/GenericServices.StatusGeneric/blob/master/README.md) about how this status works). This provides a way for event runners to return a error and stop the database update (a returned status of `null` is a shortcut to saying the method is successful. 
 
@@ -51,7 +56,7 @@ public interface IBeforeSaveEventHandlerAsync<in T> where T : IEntityEvent
 
 ### 1. During event handlers
 
-During event handlers are run within an transaction, after the call to SaveChanges/SaveChangesAsync but before the the call to the transaction's `Commit` method is called
+During event handlers are run within an transaction, after the call to SaveChanges/SaveChangesAsync but before the the call to the transaction's `Commit` method is called. You cannot create, update or delete via EF Core because SaveChanges/SaveChangesAsync have already been called (but you could use raw SQL).
 
 During event handlers also return a status (see Before event handlers above). If the status has errors, then the transaction is rolled back.
 
@@ -74,7 +79,8 @@ public interface IDuringSaveEventHandlerAsync<in T> where T : IEntityEvent
 ```
 
 ### 3. After event handlers
-After event handlers are only called after SaveChanges/SaveChangesAsync has finished successfully.
+
+After event handlers are only called after SaveChanges/SaveChangesAsync has finished successfully. These handlers are for sending messages or clearing a cached version of the entity that has been updated. 
 
 After event handlers don't return a status because by then the database has been updated. 
 
