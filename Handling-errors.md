@@ -9,7 +9,7 @@ var status = new StatusGenericHandler();
 
 There are a few ways to add an error (see [this ReadMe](https://github.com/JonPSmith/GenericServices.StatusGeneric)), but the normal way is `status.AddError("-- your error message --")`. 
 
-See [this example](https://github.com/JonPSmith/EfCore.GenericEventRunner/blob/master/Infrastructure/BeforeEventHandlers/AllocateProductHander.cs#L31L32)
+See [this example](https://github.com/JonPSmith/EfCore.GenericEventRunner/blob/master/Infrastructure/BeforeEventHandlers/AllocateProductHander.cs#L31L32) of using the status inside a event handler.
 
 ## How to pick up the errors 
 
