@@ -10,4 +10,4 @@
 * [[Setup: Entity classes]]
 * [[Setup: DbContext]]
 * [[Setup: App startup]]
-* [[Configuration]]
+* [[Configuration options]]
