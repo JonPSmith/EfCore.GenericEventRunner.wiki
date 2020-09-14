@@ -6,6 +6,10 @@
 * [[How events work]]
 * [[Where to use events]]
 
+#### Using events
+* [[Creating events]]
+* [[Creating event handlers]]
+
 #### Setup
 * [[Setup: Entity classes]]
 * [[Setup: DbContext]]
