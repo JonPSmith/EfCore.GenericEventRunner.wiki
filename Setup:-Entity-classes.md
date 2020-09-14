@@ -26,6 +26,13 @@ public class Order : EntityEventsBase
 }
 ```
 
+
+The `AddEvent` method defaults to a Before event because it is the main event type. But if you want to add a During or After event type you can define that in the second parameter of the `AddEvent` method. e.g.
+
+```c#
+AddEvent(new OrderReadyToDispatchEvent(DispatchDate), EventToSend.AfterSave);
+```
+
 The `EntityEventsBase` class is available in the `EFCore.GenericEventRunner` library (or in the [`EFCore.GenericEventRunner.DomainParts`](https://www.nuget.org/packages/EfCore.GenericEventRunner.DomainParts/) NuGet package).
 
 ## 2. Apply the interfaces you need and implement the code yourself
