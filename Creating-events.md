@@ -12,28 +12,6 @@ public class TaxRateChangedEvent : IEntityEvent
 }
 ```
 
-To add an event to an entity class (which must be setup - see [setting up your entity](https://github.com/JonPSmith/EfCore.GenericEventRunner/wiki/Setup:-Entity-classes)) by calling its `AddEvent` method. There are three types of event in EfCore.GenericEventRunner, Before, During and After (see next section for a fully descrition of each event type). Here is an example of adding an Before event to an entity class using the `AddEvent` method when a property changes.
-
-```c#
-private decimal _taxRatePercent;
-public decimal TaxRatePercent
-{
-    get => _taxRatePercent;
-    private set
-    {
-        if (value != _taxRatePercent)
-            AddEvent(new TaxRateChangedEvent(value));
-        _taxRatePercent = value;
-    }
-}
-```
-
- The `AddEvent` method defaults to a Before event because it is the main event type. But if you want to add a During or After event type you can define that in the second parameter of the `AddEvent` method. e.g.
-
-```c#
-AddEvent(new OrderReadyToDispatchEvent(DispatchDate), EventToSend.AfterSave);
-```
-
 ## Explaining the three different types of events
 
 There are three types of events that EFCore.GenericEventRunner supports. They are:
