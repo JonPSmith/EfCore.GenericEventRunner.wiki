@@ -26,9 +26,9 @@ AddEvent(new OrderReadyToDispatchEvent(DispatchDate), EventToSend.AfterSave);
    - If you call `SaveChanges`, then only sync event handlers can be run (If you use `SaveChanges` and the only matching event handlers are async, then it throws an exception with a message saying an async event handler matched that event, but it couldn't run it because it was async).
    - If you call `SaveChangesAsync`, then both sync and async event handlers can be run
 - If an event handler can't be found for the event, then it throws an exception. 
-- If you want both a sync and async version of a event handler, then their class name MUST have the same name, but the async version's class name must end with `Async`, e.g. `MyEventHandler` and `MyEventHandlerAsync`. If you don't do that then BOTH the sync and async handlers will be called.
+- If you want both a sync and async version of a event handler but want only the appropriate one is rune, then their class name MUST have the same name, but the async version's class name must end with `Async`, e.g. `MyEventHandler` and `MyEventHandlerAsync`. If you don't do that then BOTH the sync and async handlers will be called when calling `SaveChangesAsync`.
 - You can have multiple event handlers for a single event - all of them will be run.
-- It should be obvious, but you must not call SaveChanges/SaveChangesAsync inside a event handler - it would cause a circular call.
+- It should be obvious, but you must NOT call SaveChanges/SaveChangesAsync inside a event handler - it would cause a circular call.
 
 ## The six interfaces for event handlers
 
