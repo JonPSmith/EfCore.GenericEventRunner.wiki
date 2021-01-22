@@ -12,6 +12,8 @@ public class TaxRateChangedEvent : IEntityEvent
 }
 ```
 
+*NOTE: You can add the [RemoveDuplicateEvents] attribute to an event class. This will remove duplicate events of the same class type and has the same entity class instance (as determined by the ReferenceEquals method). This can be useful if you might get multiple events - especially on During events as you don't want multiple calls to an external system.* 
+
 ## Explaining the three different types of events
 
 There are three types of events that EFCore.GenericEventRunner supports. They are:
