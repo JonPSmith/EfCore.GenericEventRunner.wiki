@@ -49,4 +49,4 @@ For this case the `GenericEventRunnerConfig` contains a `StopOnFirstBeforeHandle
 After events are assumed to not have an error, so they don't return a `IStatusGeneric` result. Of course an After event could throw an Exception, but whether the database update is executed is indeterminate. Here are your options:
 
 - To make sure the database update **is** executed, you must ensure no Exception was thrown by an After events, e.g. wrap your code in a `try \ catch`.
-- To make sure the database update **isn't** executed, you use a transaction and throw an Exception. 
+- To make sure the database update **isn't** executed, you use a transaction and throw an Exception, which will stop the transaction `Commit` method from being called. 
