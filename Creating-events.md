@@ -24,7 +24,7 @@ Before events are run before SaveChanges/SaveChangesAsync is  called. This typ
 
 See [this example](https://www.thereformedprogrammer.net/a-robust-event-driven-architecture-for-using-with-entity-framework-core/#first-benefit-separation-of-concerns) which shows how a seemly simple changes to a location had big side effect (changing the sales tax code of a job). This is a great example of using Before events to handle the recalc of the sales tax separately from the mundane change of the location's State/County. 
 
-Executing a Before event can create another Before event (this are known as _saga_). For this reason the library will loop around until there are no new Before events to run. _NOTE: See [this document](https://github.com/JonPSmith/EfCore.GenericEventRunner/wiki/Configuration-options#throw-exception-if-circular-before-events) about how it detects circular Before events_.
+Executing a Before event can create another Before event (this are known as _saga_). For this reason the library will loop around until there are no new Before events to run. _NOTE: See [this document](https://github.com/JonPSmith/EfCore.GenericEventRunner/wiki/Configuration-options#throw-exception-if-circular-before-events) about how it detects a circular Before event problem_.
 
 ### 2. During events (known as integration events)  
 
