@@ -9,7 +9,7 @@
 #### Using events
 * [[Creating events]]
 * [[Creating event handlers]]
-* [[Handling errors]]
+* [[Handing errors / exceptions]]
 
 #### Setup
 * [[Setup: Entity classes]]
